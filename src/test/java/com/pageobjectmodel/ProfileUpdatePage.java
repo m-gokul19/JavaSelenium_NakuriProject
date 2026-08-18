@@ -51,7 +51,9 @@ public class ProfileUpdatePage extends BaseClass implements profileUpdateElement
 //        wait.until(ExpectedConditions.visibilityOf(town));
 //        passValue(town, PageObjectManager.getPageObjectManager().getFileReaderManager().getProperty("town"));
 //        clickEle(save);
-        explicit(5,close,"elementtobevisible");
+
+        explicit(30,close,"elementtobevisible");
+
         clickEle(close);
 
 

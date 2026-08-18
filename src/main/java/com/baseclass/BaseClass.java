@@ -4,6 +4,7 @@ package com.baseclass;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentReporter;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+import com.listener.ExtentReport_Test;
 import org.junit.Assert;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -32,7 +33,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-public abstract class BaseClass {
+public class BaseClass {
 
     public static WebDriver driver;
     public static WebElement element;
@@ -464,14 +465,26 @@ public abstract class BaseClass {
         }
     }
 
+//    public static void extendReportStart(String Location){
+//
+//        extentReports = new ExtentReports();
+//        file = new File(Location);
+//        ExtentSparkReporter sparkReporter = new ExtentSparkReporter(file);
+//        extentReports.attachReporter(sparkReporter);
+//        extentReports.setSystemInfo("OS",System.getProperty("os.name"));
+//        extentReports.setSystemInfo("Java Version",System.getProperty("java.version"));
+//        ExtentReport_Test.extentTest =
+//                extentReports.createTest("Naukri Automation Test");
+//
+//    }
     public static void extendReportStart(String Location){
+
         extentReports = new ExtentReports();
         file = new File(Location);
         ExtentSparkReporter sparkReporter = new ExtentSparkReporter(file);
         extentReports.attachReporter(sparkReporter);
-        extentReports.setSystemInfo("OS",System.getProperty("os.name"));
+        extentReports.setSystemInfo("OS", System.getProperty("os.name"));
         extentReports.setSystemInfo("Java Version",System.getProperty("java.version"));
-
     }
     protected static void extentReportTearDown(String Location) throws IOException {
         extentReports.flush();
@@ -479,7 +492,7 @@ public abstract class BaseClass {
         Desktop.getDesktop().browse((file).toURI());
     }
 
-    protected static String takeScreenShot() throws IOException {
+    public static String takeScreenShot() throws IOException {
         TakesScreenshot screenshot =(TakesScreenshot) driver;
         String timeStamp = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(new Date());
         File scrFile = screenshot.getScreenshotAs(OutputType.FILE);

@@ -1,27 +1,31 @@
 package com.runnerClass;
 
 import com.baseclass.BaseClass;
+import com.listener.ExtentReport_Test;
+import com.listener.ITestListenerClass;
 import com.pageobjectmanager.PageObjectManager;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
-import org.testng.annotations.Ignore;
-import org.testng.annotations.Test;
+import org.junit.After;
+import org.testng.annotations.*;
 
 import java.awt.*;
+import java.io.IOException;
 
+@Listeners(ITestListenerClass.class)
 public class NakuriRunnerClass extends BaseClass {
 
-    @BeforeSuite
-    public static void setProperties(){
+    @BeforeTest
+    public  void setProperties(){
         browserLaunch(PageObjectManager.getPageObjectManager().getFileReaderManager().getProperty("browser"));
         openUrl(PageObjectManager.getPageObjectManager().getFileReaderManager().getProperty("url"));
     }
     @Test
-    public static void loginPage() {
+    public void loginPage() {
+        ExtentReport_Test.extentTest.info("Naukri Web Application Testing");
         PageObjectManager.getPageObjectManager().getLoginPage().LoginStarts();
     }
     @Test(dependsOnMethods = "loginPage")
     public static void profileUpdatePage() throws AWTException, InterruptedException {
+
         PageObjectManager.getPageObjectManager().getProfileUpdatePage().updateProfile();
     }
 
@@ -34,9 +38,21 @@ public class NakuriRunnerClass extends BaseClass {
     public static void resumeHeadLineUpdatePage() throws InterruptedException {
         PageObjectManager.getPageObjectManager().getResumeHeadLineUpdate().updateResumeHeadLine();
     }
-    @AfterSuite
-    public static void terminateBrowser() throws InterruptedException {
+
+    @AfterTest
+    public  void terminateBrowser() throws InterruptedException {
+
         close("quit");
     }
+    @BeforeSuite
+    public void reportStart(){
+        extendReportStart(PageObjectManager.getPageObjectManager().getFileReaderManager().getProperty("start"));
+    }
+
+    @AfterSuite
+    public void reportEnd() throws IOException {
+        extentReportTearDown(PageObjectManager.getPageObjectManager().getFileReaderManager().getProperty("end"));
+    }
+
 
 }
